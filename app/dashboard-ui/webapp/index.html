@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SAP Services & Products Dashboard</title>
+
+  <script
+    id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m,sap.ui.core"
+    data-sap-ui-async="true"
+    data-sap-ui-onInit="module:sap/ui/core/ComponentSupport"
+    data-sap-ui-resourceroots='{
+      "dashboard.ui": "./"
+    }'>
+  </script>
+</head>
+
+<body class="sapUiBody sapUiSizeCompact">
+  <div
+    data-sap-ui-component
+    data-name="dashboard.ui"
+    data-id="container"
+    data-settings='{"id":"dashboard"}'>
+  </div>
+</body>
+</html>

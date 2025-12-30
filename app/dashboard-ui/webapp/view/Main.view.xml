@@ -1,0 +1,112 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  controllerName="dashboard.ui.controller.Main">
+
+  <!-- Required for routing -->
+  <App id="app">
+
+    <Page title="SAP Services and Products by Industry">
+
+      <!-- ================= HEADER ================= -->
+      <headerContent>
+        <Toolbar>
+          <ToolbarSpacer />
+
+          <Label text="Industry:" />
+          <Select
+            id="industrySelect"
+            width="220px"
+            items="{/Industries}"
+            change="onIndustryChange">
+            <items>
+              <core:Item
+                key="{ID}"
+                text="{name}" />
+            </items>
+          </Select>
+        </Toolbar>
+      </headerContent>
+
+      <!-- ================= CONTENT ================= -->
+      <content>
+
+        <!-- ===== SAP SERVICES SECTION ===== -->
+        <VBox class="sapUiMediumMargin">
+          <Title text="SAP Services" level="H2" />
+
+          <HBox
+            id="servicesBox"
+            wrap="Wrap"
+            class="sapUiSmallMarginTop"
+            items="{
+              path: '/IndustryOfferings',
+              parameters: {
+                $expand: 'offering'
+              },
+              filters: [
+                { path: 'offering/type', operator: 'EQ', value1: 'SERVICE' }
+              ]
+            }">
+
+            <items>
+              <GenericTile
+                header="{offering/name}"
+                press="onTilePress"
+                class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+
+                <TileContent>
+                  <ObjectStatus
+                    text="{= ${isActive} ? 'Active' : 'Inactive' }"
+                    state="{= ${isActive} ? 'Success' : 'Error' }" />
+                </TileContent>
+
+              </GenericTile>
+            </items>
+
+          </HBox>
+        </VBox>
+
+        <!-- ===== SAP PRODUCTS SECTION ===== -->
+        <VBox class="sapUiMediumMargin">
+          <Title text="SAP Products" level="H2" />
+
+          <HBox
+            id="productsBox"
+            wrap="Wrap"
+            class="sapUiSmallMarginTop"
+            items="{
+              path: '/IndustryOfferings',
+              parameters: {
+                $expand: 'offering'
+              },
+              filters: [
+                { path: 'offering/type', operator: 'EQ', value1: 'PRODUCT' }
+              ]
+            }">
+
+            <items>
+              <GenericTile
+                header="{offering/name}"
+                press="onTilePress"
+                class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+
+                <TileContent>
+                  <ObjectStatus
+                    text="{= ${isActive} ? 'Active' : 'Inactive' }"
+                    state="{= ${isActive} ? 'Success' : 'Error' }" />
+                </TileContent>
+
+              </GenericTile>
+            </items>
+
+          </HBox>
+        </VBox>
+
+      </content>
+
+    </Page>
+
+  </App>
+</mvc:View>

@@ -1,0 +1,6 @@
+ID;name;type;description
+10;SAP S/4HANA Cloud;SERVICE;ERP Cloud
+11;SAP SuccessFactors;SERVICE;Human Experience Management
+12;SAP Analytics Cloud;SERVICE;Analytics Platform
+20;SAP Business One;PRODUCT;ERP for SMB
+21;SAP AI Core;PRODUCT;AI Platform
